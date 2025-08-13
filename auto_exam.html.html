@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>অনলাইন এমসিকিউ (Auto-scoring)</title>
+<style>
+  body{font-family: "Helvetica Neue", Arial, sans-serif; background:#f4f6f8; margin:0; padding:20px;}
+  .container{max-width:900px;margin:0 auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+  h1{margin-top:0;font-size:20px}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .timer{font-weight:700;color:#c0392b}
+  .question{padding:12px;border:1px solid #e6e9ec;border-radius:6px;margin-bottom:12px;background:#fcfeff}
+  .opts{margin-top:8px}
+  .opts label{display:block;margin:6px 0;cursor:pointer}
+  button{padding:10px 16px;font-size:15px;border-radius:6px;border:0;background:#2d9cdb;color:#fff;cursor:pointer}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .result{margin-top:16px;padding:12px;border-radius:6px}
+  .correct{background:#e9f7ef;border:1px solid #bfeacb}
+  .incorrect{background:#fff0f0;border:1px solid #f2b8b8}
+  .show-answer{font-size:13px;color:#333;margin-top:6px}
+  .small{font-size:13px;color:#555}
+  .qa-index{font-weight:700;margin-bottom:6px}
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>অনলাইন এমসিকিউ পরীক্ষা — উদ্ভিদ/প্রাণীর চলন ও গমন, হরমোন, স্নায়ুতন্ত্র</h1>
+    <div class="meta">
+      <div class="small">মোট প্রশ্ন: 25 &nbsp;|&nbsp; সময়: 10 মিনিট</div>
+      <div class="timer" id="timer">বাকি সময়: 10:00</div>
+    </div>
+
+    <form id="examForm">
+      <!-- Q1 -->
+      <div class="question" id="qwrap1">
+        <div class="qa-index">১. উদ্ভিদের আলো-প্রতিক্রিয়াশীল চলনকে কী বলা হয়?</div>
+        <div class="opts">
+          <label><input type="radio" name="q1" value="a"> a) ফোটোট্যাক্সিস</label>
+          <label><input type="radio" name="q1" value="b"> b) ফোটোট্রপিজম</label>
+          <label><input type="radio" name="q1" value="c"> c) থিগমোট্রপিজম</label>
+          <label><input type="radio" name="q1" value="d"> d) গ্র্যাভিট্রপিজম</label>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question" id="qwrap2">
+        <div class="qa-index">২. অ্যাক্সনের শেষে স্নায়ু উদ্দীপনা কোন মাধ্যমে ছড়ায়?</div>
+        <div class="opts">
+          <label><input type="radio" name="q2" value="a"> a) বৈদ্যুতিক স্রোত</label>
+          <label><input type="radio" name="q2" value="b"> b) নিউরোট্রান্সমিটার</label>
+          <label><input type="radio" name="q2" value="c"> c) হরমোন</label>
+          <label><input type="radio" name="q2" value="d"> d) এনজাইম</label>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question" id="qwrap3">
+        <div class="qa-index">৩. প্রাণীর দেহে অ্যাড্রিনালিন হরমোন কোন পরিস্থিতিতে নিঃসৃত হয়?</div>
+        <div class="opts">
+          <label><input type="radio" name="q3" value="a"> a) বিশ্রামের সময়</label>
+          <label><input type="radio" name="q3" value="b"> b) ক্ষুধার্ত অবস্থায়</label>
+          <label><input type="radio" name="q3" value="c"> c) বিপদ বা উত্তেজনায়</label>
+          <label><input type="radio" name="q3" value="d"> d) ঘুমের সময়</label>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question" id="qwrap4">
+        <div class="qa-index">৪. মানুষের স্নায়ুতন্ত্রের প্রধান দুটি অংশ কী?</div>
+        <div class="opts">
+          <label><input type="radio" name="q4" value="a"> a) মস্তিষ্ক ও মেরুদণ্ড</label>
+          <label><input type="radio" name="q4" value="b"> b) স্নায়ু ও পেশি</label>
+          <label><input type="radio" name="q4" value="c"> c) মস্তিষ্ক ও হৃদপিণ্ড</label>
+          <label><input type="radio" name="q4" value="d"> d) স্নায়ু ও গ্রন্থি</label>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question" id="qwrap5">
+        <div class="qa-index">৫. গিব্বেরেলিন হরমোনের প্রধান কাজ কী?</div>
+        <div class="opts">
+          <label><input type="radio" name="q5" value="a"> a) বীজ অঙ্কুরোদগম</label>
+          <label><input type="radio" name="q5" value="b"> b) ফুল ফোটা বিলম্বিত করা</label>
+          <label><input type="radio" name="q5" value="c"> c) পাতার ঝরা</label>
+          <label><input type="radio" name="q5" value="d"> d) গতি বৃদ্ধি</label>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question" id="qwrap6">
+        <div class="qa-index">৬. উদ্ভিদের স্পর্শ-প্রতিক্রিয়াশীল চলনকে কী বলা হয়?</div>
+        <div class="opts">
+          <label><input type="radio" name="q6" value="a"> a) ফোটোট্রপিজম</label>
+          <label><input type="radio" name="q6" value="b"> b) থিগমোট্রপিজম</label>
+          <label><input type="radio" name="q6" value="c"> c) হাইড্রোট্রপিজম</label>
+          <label><input type="radio" name="q6" value="d"> d) কেমোট্রপিজম</label>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question" id="qwrap7">
+        <div class="qa-index">৭. প্যারাসিমপ্যাথেটিক স্নায়ুতন্ত্রের কাজ কী?</div>
+        <div class="opts">
+          <label><input type="radio" name="q7" value="a"> a) হৃদস্পন্দন বৃদ্ধি</label>
+          <label><input type="radio" name="q7" value="b"> b) হজম প্রক্রিয়া ধীর করা</label>
+          <label><input type="radio" name="q7" value="c"> c) বিশ্রাম অবস্থায় দেহ স্বাভাবিক রাখা</label>
+          <label><input type="radio" name="q7" value="d"> d) বিপদে প্রতিক্রিয়া</label>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="question" id="qwrap8">
+        <div class="qa-index">৮. অক্সিন হরমোন উদ্ভিদের কোন অংশে বেশি পরিমাণে পাওয়া যায়?</div>
+        <div class="opts">
+          <label><input type="radio" name="q8" value="a"> a) মূলের শীর্ষ</label>
+          <label><input type="radio" name="q8" value="b"> b) কাণ্ডের শীর্ষ</label>
+          <label><input type="radio" name="q8" value="c"> c) পাতার কিনারা</label>
+          <label><input type="radio" name="q8" value="d"> d) ফুলের পাপড়ি</label>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="question" id="qwrap9">
+        <div class="qa-index">৯. মানুষের রিফ্লেক্স ক্রিয়ার নিয়ন্ত্রণ কেন্দ্র কোথায়?</div>
+        <div class="opts">
+          <label><input type="radio" name="q9" value="a"> a) মস্তিষ্ক</label>
+          <label><input type="radio" name="q9" value="b"> b) মেরুদণ্ড</label>
+          <label><input type="radio" name="q9" value="c"> c) স্নায়ু গ্যাংলিয়া</label>
+          <label><input type="radio" name="q9" value="d"> d) হাইপোথ্যালামাস</label>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="question" id="qwrap10">
+        <div class="qa-index">১০. ইথিলিন হরমোন উদ্ভিদের কোন কাজের সাথে যুক্ত?</div>
+        <div class="opts">
+          <label><input type="radio" name="q10" value="a"> a) ফল পাকানো</label>
+          <label><input type="radio" name="q10" value="b"> b) ফুলের গঠন</label>
+          <label><input type="radio" name="q10" value="c"> c) মূলের বৃদ্ধি</label>
+          <label><input type="radio" name="q10" value="d"> d) কাণ্ড লম্বা করা</label>
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="question" id="qwrap11">
+        <div class="qa-index">১১. স্নায়ুকোষের গঠনগত একক কী?</div>
+        <div class="opts">
+          <label><input type="radio" name="q11" value="a"> a) নিউরন</label>
+          <label><input type="radio" name="q11" value="b"> b) সিন্যাপ্স</label>
+          <label><input type="radio" name="q11" value="c"> c) অ্যাক্সন</label>
+          <label><input type="radio" name="q11" value="d"> d) ডেন্ড্রাইট</label>
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="question" id="qwrap12">
+        <div class="qa-index">১২. গ্র্যাভিট্রপিজম কোন উদ্দীপনার প্রতিক্রিয়া?</div>
+        <div class="opts">
+          <label><input type="radio" name="q12" value="a"> a) আলো</label>
+          <label><input type="radio" name="q12" value="b"> b) মাধ্যাকর্ষণ</label>
+          <label><input type="radio" name="q12" value="c"> c) স্পর্শ</label>
+          <label><input type="radio" name="q12" value="d"> d) রাসায়নিক পদার্থ</label>
+        </div>
+      </div>
+
+      <!-- Q13 -->
+      <div class="question" id="qwrap13">
+        <div class="qa-index">১৩. ইনসুলিন কোন গ্রন্থি থেকে নিঃসৃত হয়?</div>
+        <div class="opts">
+          <label><input type="radio" name="q13" value="a"> a) থাইরয়েড</label>
+          <label><input type="radio" name="q13" value="b"> b) অগ্ন্যাশয়</label>
+          <label><input type="radio" name="q13" value="c"> c) অ্যাড্রিনাল</label>
+          <label><input type="radio" name="q13" value="d"> d) পিটুইটারি</label>
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="question" id="qwrap14">
+        <div class="qa-index">১৪. মানুষের দেহে স্নায়ুর বার্তা কত গতিতে চলাচল করে?</div>
+        <div class="opts">
+          <label><input type="radio" name="q14" value="a"> a) শব্দের গতিতে</label>
+          <label><input type="radio" name="q14" value="b"> b) প্রায় ১২০ মিটার/সেকেন্ড</label>
+          <label><input type="radio" name="q14" value="c"> c) আলোর গতিতে</label>
+          <label><input type="radio" name="q14" value="d"> d) ১ মিটার/সেকেন্ড</label>
+        </div>
+      </div>
+
+      <!-- Q15 -->
+      <div class="question" id="qwrap15">
+        <div class="qa-index">১৫. উদ্ভিদের জলপ্রতিক্রিয়াশীল চলন কী নামে পরিচিত?</div>
+        <div class="opts">
+          <label><input type="radio" name="q15" value="a"> a) ফোটোট্রপিজম</label>
+          <label><input type="radio" name="q15" value="b"> b) হাইড্রোট্রপিজম</label>
+          <label><input type="radio" name="q15" value="c"> c) থিগমোট্রপিজম</label>
+          <label><input type="radio" name="q15" value="d"> d) গ্র্যাভিট্রপিজম</label>
+        </div>
+      </div>
+
+      <!-- Q16 -->
+      <div class="question" id="qwrap16">
+        <div class="qa-index">১৬. স্নায়ুতন্ত্রের কোন অংশ ইচ্ছাধীন চলন নিয়ন্ত্রণ করে?</div>
+        <div class="opts">
+          <label><input type="radio" name="q16" value="a"> a) স্বায়ত্ত স্নায়ুতন্ত্র</label>
+          <label><input type="radio" name="q16" value="b"> b) সেন্ট্রাল নার্ভাস সিস্টেম</label>
+          <label><input type="radio" name="q16" value="c"> c) পেরিফেরাল নার্ভাস সিস্টেম</label>
+          <label><input type="radio" name="q16" value="d"> d) সোমাটিক নার্ভাস সিস্টেম</label>
+        </div>
+      </div>
+
+      <!-- Q17 -->
+      <div class="question" id="qwrap17">
+        <div class="qa-index">১৭. থাইরয়েড হরমোনের অভাবে কোন রোগ হয়?</div>
+        <div class="opts">
+          <label><input type="radio" name="q17" value="a"> a) ডায়াবেটিস</label>
+          <label><input type="radio" name="q17" value="b"> b) গয়টার</label>
+          <label><input type="radio" name="q17" value="c"> c) অ্যাডিসন রোগ</label>
+          <label><input type="radio" name="q17" value="d"> d) পারকিনসন</label>
+        </div>
+      </div>
+
+      <!-- Q18 -->
+      <div class="question" id="qwrap18">
+        <div class="qa-index">১৮. রিফ্লেক্স ক্রিয়া কোন ধরনের?</div>
+        <div class="opts">
+          <label><input type="radio" name="q18" value="a"> a) স্বেচ্ছাধীন</label>
+          <label><input type="radio" name="q18" value="b"> b) অনৈচ্ছিক</label>
+          <label><input type="radio" name="q18" value="c"> c) আংশিক স্বেচ্ছাধীন</label>
+          <label><input type="radio" name="q18" value="d"> d) চক্রাকার</label>
+        </div>
+      </div>
+
+      <!-- Q19 -->
+      <div class="question" id="qwrap19">
+        <div class="qa-index">১৯. জিব্বেরেলিন উদ্ভিদের কোন প্রক্রিয়া ত্বরান্বিত করে?</div>
+        <div class="opts">
+          <label><input type="radio" name="q19" value="a"> a) ফুল ফোটা</label>
+          <label><input type="radio" name="q19" value="b"> b) কাণ্ড লম্বা হওয়া</label>
+          <label><input type="radio" name="q19" value="c"> c) ফল পাকানো</label>
+          <label><input type="radio" name="q19" value="d"> d) পাতার ঝরা</label>
+        </div>
+      </div>
+
+      <!-- Q20 -->
+      <div class="question" id="qwrap20">
+        <div class="qa-index">২০. মানুষের চোখের পিউপিল সংকোচন কোন স্নায়ুতন্ত্র নিয়ন্ত্রণ করে?</div>
+        <div class="opts">
+          <label><input type="radio" name="q20" value="a"> a) সিমপ্যাথেটিক</label>
+          <label><input type="radio" name="q20" value="b"> b) প্যারাসিমপ্যাথেটিক</label>
+          <label><input type="radio" name="q20" value="c"> c) সোমাটিক</label>
+          <label><input type="radio" name="q20" value="d"> d) স্বেচ্ছাধীন</label>
+        </div>
+      </div>
+
+      <!-- Q21 -->
+      <div class="question" id="qwrap21">
+        <div class="qa-index">২১. কেমোট্রপিজম কোন উদ্দীপনার প্রতিক্রিয়া?</div>
+        <div class="opts">
+          <label><input type="radio" name="q21" value="a"> a) রাসায়নিক পদার্থ</label>
+          <label><input type="radio" name="q21" value="b"> b) আলো</label>
+          <label><input type="radio" name="q21" value="c"> c) স্পর্শ</label>
+          <label><input type="radio" name="q21" value="d"> d) মাধ্যাকর্ষণ</label>
+        </div>
+      </div>
+
+      <!-- Q22 -->
+      <div class="question" id="qwrap22">
+        <div class="qa-index">২২. অ্যাড্রিনাল গ্রন্থির মেডুলা অংশ কোন হরমোন উৎপাদন করে?</div>
+        <div class="opts">
+          <label><input type="radio" name="q22" value="a"> a) কর্টিসল</label>
+          <label><input type="radio" name="q22" value="b"> b) অ্যাড্রিনালিন</label>
+          <label><input type="radio" name="q22" value="c"> c) থাইরক্সিন</label>
+          <label><input type="radio" name="q22" value="d"> d) ইনসুলিন</label>
+        </div>
+      </div>
+
+      <!-- Q23 -->
+      <div class="question" id="qwrap23">
+        <div class="qa-index">২৩. মানুষের স্নায়ুতন্ত্রের কোন অংশ শ্বাসপ্রশ্বাস নিয়ন্ত্রণ করে?</div>
+        <div class="opts">
+          <label><input type="radio" name="q23" value="a"> a) মেডুলা অবলংগাটা</label>
+          <label><input type="radio" name="q23" value="b"> b) সেরিব্রাম</label>
+          <label><input type="radio" name="q23" value="c"> c) সেরিবেলাম</label>
+          <label><input type="radio" name="q23" value="d"> d) থ্যালামাস</label>
+        </div>
+      </div>
+
+      <!-- Q24 -->
+      <div class="question" id="qwrap24">
+        <div class="qa-index">২৪. অক্সিন কোন ধরনের ট্রপিজমে সহায়তা করে?</div>
+        <div class="opts">
+          <label><input type="radio" name="q24" value="a"> a) ফোটোট্রপিজম</label>
+          <label><input type="radio" name="q24" value="b"> b) কেমোট্রপিজম</label>
+          <label><input type="radio" name="q24" value="c"> c) হাইড্রোট্রপিজম</label>
+          <label><input type="radio" name="q24" value="d"> d) থিগমোট্রপিজম</label>
+        </div>
+      </div>
+
+      <!-- Q25 -->
+      <div class="question" id="qwrap25">
+        <div class="qa-index">২৫. স্নায়ুকোষে বার্তা প্রেরণের সংযোগস্থলকে কী বলা হয়?</div>
+        <div class="opts">
+          <label><input type="radio" name="q25" value="a"> a) নিউরন</label>
+          <label><input type="radio" name="q25" value="b"> b) অ্যাক্সন</label>
+          <label><input type="radio" name="q25" value="c"> c) সিন্যাপ্স</label>
+          <label><input type="radio" name="q25" value="d"> d) ডেন্ড্রাইট</label>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:10px;">
+        <button id="submitBtn" type="button">Submit</button>
+      </div>
+    </form>
+
+    <div id="resultArea"></div>
+  </div>
+
+<script>
+/* ====== Answer key ====== */
+/* (use same keys you approved earlier) */
+const answers = {
+  q1: 'b', q2: 'b', q3: 'c', q4: 'a', q5: 'a',
+  q6: 'b', q7: 'c', q8: 'b', q9: 'b', q10: 'a',
+  q11: 'a', q12: 'b', q13: 'b', q14: 'b', q15: 'b',
+  q16: 'd', q17: 'b', q18: 'b', q19: 'b', q20: 'b',
+  q21: 'a', q22: 'b', q23: 'a', q24: 'a', q25: 'c'
+};
+
+/* Timer */
+let totalSeconds = 10 * 60; // 10 minutes
+const timerEl = document.getElementById('timer');
+let timerInterval = setInterval(() => {
+  totalSeconds--;
+  if (totalSeconds < 0) {
+    clearInterval(timerInterval);
+    lockAndGrade(true); // timeUp = true
+    return;
+  }
+  const mm = String(Math.floor(totalSeconds/60)).padStart(2,'0');
+  const ss = String(totalSeconds%60).padStart(2,'0');
+  timerEl.textContent = `বাকি সময়: ${mm}:${ss}`;
+}, 1000);
+
+/* Grade function */
+function gradeExam() {
+  const form = document.getElementById('examForm');
+  let score = 0;
+  const total = Object.keys(answers).length;
+  // Per-question feedback
+  for (let i=1; i<=total; i++) {
+    const qname = 'q' + i;
+    const qwrap = document.getElementById('qwrap' + i);
+    const el = form.elements[qname];
+    let selected = '';
+    if (el) {
+      if (el.length) {
+        for (let k=0;k<el.length;k++) if (el[k].checked) selected = el[k].value;
+      } else {
+        selected = el.value || '';
+      }
+    }
+    const correct = answers[qname];
+    // clear previous feedback classes if any
+    qwrap.classList.remove('correct','incorrect');
+    // mark correct/incorrect
+    if (selected === correct) {
+      score++;
+      qwrap.classList.add('correct');
+    } else {
+      qwrap.classList.add('incorrect');
+    }
+    // show correct answer text (append or update)
+    let showDiv = qwrap.querySelector('.show-answer');
+    if (!showDiv) {
+      showDiv = document.createElement('div');
+      showDiv.className = 'show-answer';
+      qwrap.appendChild(showDiv);
+    }
+    // map letter to text (find label text)
+    const labels = qwrap.querySelectorAll('label');
+    let correctText = '';
+    labels.forEach(lbl => {
+      const inp = lbl.querySelector('input');
+      if (inp && inp.value === correct) {
+        correctText = lbl.textContent.trim();
+      }
+    });
+    // selected text
+    let selectedText = '';
+    labels.forEach(lbl => {
+      const inp = lbl.querySelector('input');
+      if (inp && inp.checked) selectedText = lbl.textContent.trim();
+    });
+    if (selected === correct) {
+      showDiv.innerHTML = `<strong>সঠিক — আপনি এই উত্তরটি দিয়েছেন:</strong> ${selectedText}`;
+    } else if (selected === '') {
+      showDiv.innerHTML = `<strong>সঠিক উত্তর:</strong> ${correctText} &nbsp;|&nbsp; (আপনি কোনো উত্তর দেননি)`;
+    } else {
+      showDiv.innerHTML = `<strong>সঠিক উত্তর:</strong> ${correctText} &nbsp;|&nbsp; আপনার উত্তর: ${selectedText}`;
+    }
+  }
+  return {score, total};
+}
+
+/* Lock form (disable inputs & submit) */
+function lockForm() {
+  const inputs = document.querySelectorAll('input[type="radio"]');
+  inputs.forEach(i => i.disabled = true);
+  document.getElementById('submitBtn').disabled = true;
+}
+
+/* Called when time up or submit */
+function lockAndGrade(timeUp=false) {
+  // prevent double grading
+  if (document.getElementById('submitBtn').disabled) return;
+  clearInterval(timerInterval);
+  lockForm();
+  document.getElementById('timer').textContent = timeUp ? '⏳ সময় শেষ! পরীক্ষা বন্ধ হয়েছে।' : document.getElementById('timer').textContent;
+  const res = gradeExam();
+  const percent = Math.round((res.score / res.total) * 100);
+  const resultArea = document.getElementById('resultArea');
+  resultArea.innerHTML = `
+    <div class="result ${percent>=40 ? 'correct' : 'incorrect'}">
+      <strong>আপনার ফলাফল:</strong><br>
+      সঠিক সংখ্যা: ${res.score} / ${res.total} <br>
+      শতাংশ: ${percent}% <br>
+      <div class="small" style="margin-top:8px;">বিঃদ্রঃ — প্রতিটি প্রশ্নের পাশে সঠিক/ভুল চিহ্ন ও সঠিক উত্তর দেখানো আছে।</div>
+    </div>
+  `;
+  // disable submit button
+  document.getElementById('submitBtn').disabled = true;
+}
+
+/* Submit button */
+document.getElementById('submitBtn').addEventListener('click', function(){
+  if (!confirm('আপনি কি নিশ্চিত সাবমিট করতে চান? সাবমিট করার পরে আর পরিবর্তন করা যাবে না।')) return;
+  lockAndGrade(false);
+});
+</script>
+</body>
+</html>
